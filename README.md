@@ -129,6 +129,8 @@ const scheme = useColorScheme();
 
 ### WebView pages
 
+For safe area insets and theme inside the page itself, see [`react-native-webview-native-feel`](https://github.com/lumpen-mya/react-native-webview-native-feel). To match the bars to the page:
+
 Let the web page report its background color:
 
 ```tsx
@@ -183,6 +185,10 @@ Any color format React Native accepts works (`#hex`, `rgb()`, `rgba()`, named co
 | Auto icon color | ✅ | ❌ | ❌ | ❌ |
 
 They combine well: use `SystemBars` from `react-native-edge-to-edge` for the Android navigation bar icon style, and this library for the colors.
+
+## Related
+
+- [`react-native-webview-native-feel`](https://github.com/lumpen-mya/react-native-webview-native-feel): safe area insets and app theme for pages inside `react-native-webview`.
 
 ## License
 
