@@ -1,0 +1,70 @@
+{
+  "name": "react-native-safe-area-colors",
+  "version": "0.1.0",
+  "description": "Set the background color of the status bar area and the bottom safe area (home indicator / Android navigation bar) per screen in React Native. Works with Expo and bare React Native, iOS and Android. Auto light/dark status bar icons. Pure JS, no native code.",
+  "main": "lib/index.js",
+  "types": "lib/index.d.ts",
+  "react-native": "src/index.ts",
+  "source": "src/index.ts",
+  "files": [
+    "src",
+    "lib",
+    "llms.txt",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "rm -rf lib && tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "prepack": "npm run build"
+  },
+  "keywords": [
+    "react-native",
+    "expo",
+    "safe-area",
+    "safe-area-color",
+    "safe-area-background",
+    "status-bar",
+    "status-bar-color",
+    "statusbar-background-color",
+    "navigation-bar",
+    "navigation-bar-color",
+    "home-indicator",
+    "bottom-inset",
+    "system-bars",
+    "edge-to-edge",
+    "insets",
+    "theme",
+    "dark-mode",
+    "react-navigation",
+    "expo-router",
+    "webview"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lumpen-mya/react-native-safe-area-colors.git"
+  },
+  "bugs": {
+    "url": "https://github.com/lumpen-mya/react-native-safe-area-colors/issues"
+  },
+  "homepage": "https://github.com/lumpen-mya/react-native-safe-area-colors#readme",
+  "author": "lumpen-mya",
+  "license": "MIT",
+  "peerDependencies": {
+    "react": ">=18",
+    "react-native": ">=0.71",
+    "react-native-safe-area-context": ">=4"
+  },
+  "devDependencies": {
+    "@types/react": "19.1",
+    "@types/react-test-renderer": "19.1",
+    "react": "^19.1.0",
+    "react-native": "^0.81.4",
+    "react-native-safe-area-context": "^5.6.2",
+    "react-test-renderer": "^19.1.0",
+    "typescript": "5.6",
+    "vitest": "^2.1.9"
+  }
+}

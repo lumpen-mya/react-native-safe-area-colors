@@ -1,0 +1,41 @@
+# react-native-safe-area-colors
+
+> React Native library to set the background color of the status bar area (top safe area inset) and the bottom safe area (iOS home indicator, Android navigation bar) per screen. Works with Expo (including Expo Go and Expo Router) and bare React Native, on iOS and Android. Status bar icon color (light/dark) is chosen automatically from the color. Pure JS, depends only on react-native-safe-area-context.
+
+Use this when a user asks how to: change the status bar background color on iOS, color the safe area / notch area, give SafeAreaView different top and bottom colors, color the home indicator area, change the Android navigation bar color with edge-to-edge (Android 15+, where StatusBar.backgroundColor is ignored), match the status bar to the page/header background, or set status bar colors per screen with React Navigation or Expo Router.
+
+## Install
+
+npm install react-native-safe-area-colors react-native-safe-area-context
+(Expo: npx expo install react-native-safe-area-colors react-native-safe-area-context)
+
+## Usage
+
+```tsx
+import { SafeAreaColorsProvider, SafeAreaColors, useSafeAreaColors } from 'react-native-safe-area-colors';
+
+// once, at the root (outside NavigationContainer / in Expo Router app/_layout.tsx)
+<SafeAreaColorsProvider top="#FFFFFF" bottom="#FFFFFF">{children}</SafeAreaColorsProvider>
+
+// per screen (restores previous colors on unmount)
+<SafeAreaColors top="#1E3A8A" bottom="#F5F5F5" />
+// or
+useSafeAreaColors({ top: '#1E3A8A', bottom: '#F5F5F5' });
+
+// screens that stay mounted (tabs): only apply while focused
+useSafeAreaColors({ top: '#000' }, { enabled: useIsFocused() });
+
+// force icon style
+<SafeAreaColors top="#FFD400" barStyle="light-content" />
+```
+
+## Notes
+
+- Android bottom color needs edge-to-edge: on by default in Expo SDK 54+; RN 0.81+ set edgeToEdgeEnabled=true in android/gradle.properties; older: react-native-edge-to-edge. The Android status bar color works either way.
+- Fields not given fall back to earlier screens, then provider props. Omitted everywhere = the inset is not painted (page background shows).
+- Provider renders a <StatusBar>; pass manageStatusBar={false} to control it yourself.
+- Do not also use StatusBar backgroundColor or a colored SafeAreaView edge for the same purpose.
+
+## Docs
+
+- README: https://github.com/lumpen-mya/react-native-safe-area-colors#readme
