@@ -28,6 +28,12 @@ Not for: measuring insets (use `react-native-safe-area-context` directly) or pad
 npm install react-native-safe-area-colors react-native-safe-area-context
 ```
 
+For coding agents (Claude Code, Codex, Cursor, …), install the agent skill so the agent knows when and how to use it:
+
+```sh
+npx skills add lumpen-mya/react-native-safe-area-colors
+```
+
 ## Install
 
 ```sh

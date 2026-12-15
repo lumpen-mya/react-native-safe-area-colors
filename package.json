@@ -10,6 +10,7 @@
     "src",
     "lib",
     "llms.txt",
+    "skills",
     "README.md",
     "LICENSE"
   ],
