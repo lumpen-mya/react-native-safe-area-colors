@@ -12,6 +12,22 @@
 - Per screen, with automatic restore when the screen unmounts or loses focus.
 - Pure JavaScript. No native code, no `pod install`, works in Expo Go.
 
+## When to use
+
+Reach for this package when the task sounds like:
+
+- "Change the status bar background color on this screen" / "make the top safe area blue on the login screen"
+- "Color the area behind the iPhone home indicator" / "set the Android navigation bar color per screen"
+- "The notch area is white but my header is dark" / "the bottom inset doesn't match my tab bar"
+- "Status bar icons are unreadable on a dark header" (light/dark icons are picked automatically)
+- "`StatusBar backgroundColor` does nothing on iOS" or "doesn't work with edge-to-edge on Android"
+
+Not for: measuring insets (use `react-native-safe-area-context` directly) or padding content away from the notch.
+
+```sh
+npm install react-native-safe-area-colors react-native-safe-area-context
+```
+
 ## Install
 
 ```sh
